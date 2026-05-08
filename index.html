@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Estufa de Soja - Agrinho 2026</title>
+    <style>
+        :root {
+            --agro-verde: #2d5a27;
+            --agro-claro: #8eb057;
+            --terra: #4e342e;
+            --ceu: #e3f2fd;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f2;
+            color: #333;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            background-color: var(--agro-verde);
+            color: white;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 30px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .controles {
+            flex: 1;
+            padding: 30px;
+            background-color: #f9f9f9;
+            min-width: 300px;
+        }
+
+        .visualizacao {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--ceu);
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .slider-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--agro-verde);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .planta-box {
+            font-size: 100px;
+            transition: all 0.5s ease;
+            margin: 20px;
+        }
+
+        .status-badge {
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .otimo { background-color: #c8e6c9; color: #2e7d32; }
+        .atencao { background-color: #fff9c4; color: #fbc02d; }
+        .perigo { background-color: #ffcdd2; color: #c62828; }
+
+        .info-sustentavel {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #666;
+            border-left: 4px solid var(--agro-claro);
+            padding-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Agrinho 2026: Agro Forte, Futuro Sustentável</h1>
+    <p>Simulador de Equilíbrio: Estufa de Soja</p>
+</header>
+
+<div class="container">
+    <div class="controles">
+        <h2>Ajuste os Parâmetros</h2>
+        
+        <div class="slider-group">
+            <label>Temperatura: <span id="val-temp">25</span>°C</label>
+            <input type="range" id="temp" min="10" max="45" value="25">
+        </div>
+
+        <div class="slider-group">
+            <label>Humidade do Ar: <span id="val-ar">70</span>%</label>
+            <input type="range" id="ar" min="20" max="100" value="70">
+        </div>
+
+        <div class="slider-group">
+            <label>Humidade do Solo: <span id="val-solo">60</span>%</label>
+            <input type="range" id="solo" min="10" max="90" value="60">
+        </div>
+
+        <div class="info-sustentavel">
+            <strong>Dica Sustentável:</strong> O equilíbrio exato reduz o uso de água e evita doenças na planta, garantindo uma produção forte sem agredir o meio ambiente.
+        </div>
+    </div>
+
+    <div class="visualizacao" id="bg-visual">
+        <h2 id="feedback-titulo">Planta em Equilíbrio</h2>
+        <div id="planta" class="planta-box">🌿</div>
+        <div id="status" class="status-badge otimo">Condição Ideal</div>
+        <p id="feedback-texto">A soja está a crescer de forma saudável e sustentável!</p>
+    </div>
+</div>
+
+<script>
+    const sliderTemp = document.getElementById('temp');
+    const sliderAr = document.getElementById('ar');
+    const sliderSolo = document.getElementById('solo');
+
+    const valTemp = document.getElementById('val-temp');
+    const valAr = document.getElementById('val-ar');
+    const valSolo = document.getElementById('val-solo');
+
+    const planta = document.getElementById('planta');
+    const status = document.getElementById('status');
+    const feedbackTexto = document.getElementById('feedback-texto');
+    const feedbackTitulo = document.getElementById('feedback-titulo');
+
+    function atualizarSimulador() {
+        const t = parseInt(sliderTemp.value);
+        const a = parseInt(sliderAr.value);
+        const s = parseInt(sliderSolo.value);
+
+        valTemp.textContent = t;
+        valAr.textContent = a;
+        valSolo.textContent = s;
+
+        // Lógica de Equilíbrio (Regras de Negócio do Agro)
+        let erro = 0;
+
+        // Verificação de Temperatura (Ideal 20-30)
+        if (t < 20 || t > 30) erro++;
+        
+        // Verificação de Humidade Ar (Ideal 60-80)
+        if (a < 60 || a > 80) erro++;
+
+        // Verificação de Solo (Ideal 50-70)
+        if (s < 50 || s > 70) erro++;
+
+        // Atualização Visual baseada no Equilíbrio
+        if (erro === 0) {
+            planta.textContent = "🌿";
+            planta.style.transform = "scale(1.2)";
+            status.textContent = "Condição Ideal";
+            status.className = "status-badge otimo";
+            feedbackTitulo.textContent = "Agro Forte!";
+            feedbackTexto.textContent = "Excelente! O equilíbrio entre produção e ambiente foi atingido.";
+        } else if (erro === 1) {
+            planta.textContent = "🍃";
+            planta.style.transform = "scale(1.0)";
+            status.textContent = "Atenção";
+            status.className = "status-badge atencao";
+            feedbackTitulo.textContent = "Ajuste Necessário";
+            feedbackTexto.textContent = "Um dos fatores saiu do equilíbrio. A produtividade pode cair.";
+        } else {
+            planta.textContent = "🍂";
+            planta.style.transform = "scale(0.8)";
+            status.textContent = "Crítico";
+            status.className = "status-badge perigo";
+            feedbackTitulo.textContent = "Futuro em Risco";
+            feedbackTexto.textContent = "Condições extremas! A planta está a sofrer e os recursos estão a ser desperdiçados.";
+        }
+    }
+
+    sliderTemp.addEventListener('input', atualizarSimulador);
+    sliderAr.addEventListener('input', atualizarSimulador);
+    sliderSolo.addEventListener('input', atualizarSimulador);
+</script>
+
+</body>
+</html>

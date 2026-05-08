@@ -1,0 +1,165 @@
+/* Configurações Gerais e Cores do Agro */
+:root {
+    --verde-primario: #2d5a27;   /* Verde soja saudável */
+    --verde-secundario: #8eb057; /* Verde broto */
+    --terra: #4e342e;           /* Cor do solo */
+    --ceu: #e3f2fd;             /* Azul claro da estufa */
+    --alerta: #fbc02d;          /* Amarelo atenção */
+    --perigo: #d32f2f;          /* Vermelho erro */
+    --branco: #ffffff;
+    --cinza-fundo: #f0f2f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif; /* Uma fonte moderna */
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Cabeçalho */
+header {
+    background-color: var(--verde-primario);
+    color: var(--branco);
+    width: 100%;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+header h1 {
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Container Principal */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    width: 90%;
+    margin: 40px auto;
+    background: var(--branco);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+/* Coluna de Controles */
+.controles {
+    flex: 1;
+    padding: 40px;
+    background-color: #fcfdfc;
+    border-right: 1px solid #eee;
+}
+
+.controles h2 {
+    color: var(--verde-primario);
+    margin-bottom: 25px;
+    font-size: 1.4rem;
+}
+
+/* Estilização dos Sliders */
+.slider-group {
+    margin-bottom: 30px;
+}
+
+.slider-group label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.slider-group span {
+    color: var(--verde-primario);
+    font-size: 1.2rem;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 5px;
+    background: #ddd;
+    outline: none;
+    accent-color: var(--verde-primario); /* Muda a cor da bolinha do slider */
+}
+
+/* Área de Visualização (Planta) */
+.visualizacao {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--ceu);
+    transition: background-color 0.8s ease;
+}
+
+.planta-box {
+    font-size: 120px;
+    margin: 30px 0;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Badges de Status */
+.status-badge {
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.otimo { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.atencao { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+.perigo { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+/* Texto de Feedback */
+#feedback-titulo {
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+#feedback-texto {
+    text-align: center;
+    max-width: 300px;
+    color: #666;
+}
+
+/* Dica de Sustentabilidade */
+.info-sustentavel {
+    margin-top: 30px;
+    padding: 15px;
+    background-color: #e8f5e9;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    color: #2e7d32;
+    border-left: 5px solid var(--verde-secundario);
+}
+
+/* Responsividade para Celulares */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .controles {
+        border-right: none;
+        border-bottom: 1px solid #eee;
+    }
+}
